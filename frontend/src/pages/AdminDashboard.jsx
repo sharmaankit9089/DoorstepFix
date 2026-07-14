@@ -18,24 +18,28 @@ const STATUS_COLORS = {
 
 export default function AdminDashboard() {
   const [bookings, setBookings] = useState([]);
+  const [fixers, setFixers] = useState([]);
   const [stats, setStats] = useState(null);
   const [abStats, setAbStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all");
+  const [activeTab, setActiveTab] = useState("bookings");
   const navigate = useNavigate();
   const email = localStorage.getItem("doorstep_admin_email");
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [b, s, ab] = await Promise.all([
+      const [b, s, ab, f] = await Promise.all([
         adminClient().get("/admin/bookings"),
         adminClient().get("/admin/stats"),
         adminClient().get("/admin/ab-stats"),
+        adminClient().get("/admin/fixers"),
       ]);
       setBookings(b.data);
       setStats(s.data);
       setAbStats(ab.data);
+      setFixers(f.data);
     } catch (e) {
       if (e?.response?.status === 401) {
         localStorage.removeItem("doorstep_admin_token");
@@ -78,6 +82,16 @@ export default function AdminDashboard() {
       load();
     } catch {
       toast.error("Delete failed");
+    }
+  };
+
+  const updateFixerStatus = async (id, status) => {
+    try {
+      await adminClient().patch(`/admin/fixers/${id}/status`, { status });
+      toast.success(`Fixer status updated to ${status}`);
+      load();
+    } catch {
+      toast.error("Failed to update fixer");
     }
   };
 
@@ -145,7 +159,25 @@ export default function AdminDashboard() {
           ))}
         </div>
 
-        {/* A/B test card */}
+        {/* Tabs */}
+        <div className="flex gap-4 mb-8 border-b border-brand-border">
+          <button
+            onClick={() => setActiveTab("bookings")}
+            className={`pb-2 font-display font-bold text-lg px-2 border-b-2 transition ${activeTab === "bookings" ? "border-brand-orange text-brand-orange" : "border-transparent text-brand-muted hover:text-white"}`}
+          >
+            Bookings
+          </button>
+          <button
+            onClick={() => setActiveTab("fixers")}
+            className={`pb-2 font-display font-bold text-lg px-2 border-b-2 transition ${activeTab === "fixers" ? "border-brand-orange text-brand-orange" : "border-transparent text-brand-muted hover:text-white"}`}
+          >
+            Fixers
+          </button>
+        </div>
+
+        {activeTab === "bookings" && (
+          <>
+            {/* A/B test card */}
         {abStats && (abStats.variant_A_bookings > 0 || abStats.variant_B_bookings > 0) && (
           <div className="border border-brand-border bg-brand-paper p-6 mb-10" data-testid="admin-ab-card">
             <div className="flex items-center justify-between mb-4">
@@ -231,6 +263,7 @@ export default function AdminDashboard() {
                   <th className="px-4 py-3">Device</th>
                   <th className="px-4 py-3">Issue</th>
                   <th className="px-4 py-3">City</th>
+                  <th className="px-4 py-3">Assigned Fixer</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Created</th>
                   <th className="px-4 py-3 text-right">Actions</th>
@@ -259,6 +292,13 @@ export default function AdminDashboard() {
                     <td className="px-4 py-4 text-xs max-w-[200px]">{b.issue}</td>
                     <td className="px-4 py-4">{b.city}</td>
                     <td className="px-4 py-4">
+                      {b.fixerName ? (
+                        <Badge className="bg-brand-black border-brand-orange text-brand-orange rounded-none text-xs">{b.fixerName}</Badge>
+                      ) : (
+                        <span className="text-brand-muted text-xs italic">Unassigned</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-4">
                       <select
                         value={b.status}
                         onChange={(e) => updateStatus(b.id, e.target.value)}
@@ -285,6 +325,76 @@ export default function AdminDashboard() {
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+        </>
+        )}
+
+        {/* Fixers Tab */}
+        {activeTab === "fixers" && (
+          <div>
+            <h1 className="font-display font-black text-2xl md:text-3xl mb-6">Registered Fixers</h1>
+            {loading ? (
+              <div className="flex justify-center py-20"><Loader2 className="animate-spin text-brand-orange" size={32} /></div>
+            ) : fixers.length === 0 ? (
+              <div className="border border-brand-border p-16 text-center bg-brand-paper">
+                <div className="font-display font-black text-2xl mb-2">No fixers yet</div>
+              </div>
+            ) : (
+              <div className="border border-brand-border bg-brand-paper overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="bg-brand-black border-b border-brand-border">
+                    <tr className="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-muted text-left">
+                      <th className="px-4 py-3">Name</th>
+                      <th className="px-4 py-3">Contact</th>
+                      <th className="px-4 py-3">City</th>
+                      <th className="px-4 py-3">Jobs Fixed</th>
+                      <th className="px-4 py-3">Joined</th>
+                      <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {fixers.map(f => (
+                      <tr key={f.id} className="border-b border-brand-border hover:bg-brand-black transition">
+                        <td className="px-4 py-4 font-bold">{f.name}</td>
+                        <td className="px-4 py-4 text-xs">
+                          <div>{f.email}</div>
+                          <div className="text-brand-orange">{f.phone}</div>
+                        </td>
+                        <td className="px-4 py-4">{f.city}</td>
+                        <td className="px-4 py-4 font-bold text-brand-orange">{f.completedCount || 0}</td>
+                        <td className="px-4 py-4 text-xs font-mono text-brand-muted">
+                          {new Date(f.created_at).toLocaleDateString()}
+                        </td>
+                        <td className="px-4 py-4">
+                          <select
+                            value={f.status}
+                            onChange={(e) => updateFixerStatus(f.id, e.target.value)}
+                            className={`text-[10px] font-bold tracking-[0.1em] uppercase px-2 py-1 border-none ${
+                              f.status === 'approved' ? 'bg-emerald-600 text-white' :
+                              f.status === 'rejected' ? 'bg-red-600 text-white' :
+                              'bg-brand-orange text-white'
+                            }`}
+                          >
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                          </select>
+                        </td>
+                        <td className="px-4 py-4 text-right">
+                          {f.status === 'pending' && (
+                            <Button onClick={() => updateFixerStatus(f.id, 'approved')} size="sm" className="bg-emerald-600 hover:bg-emerald-700 h-8 rounded-none mr-2 text-xs">
+                              Approve
+                            </Button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         )}
       </main>

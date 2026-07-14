@@ -18,6 +18,9 @@ import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import WarrantyPolicy from "@/pages/WarrantyPolicy";
 import RefundPolicy from "@/pages/RefundPolicy";
 import TermsOfService from "@/pages/TermsOfService";
+import FixerLogin from "@/pages/FixerLogin";
+import FixerRegister from "@/pages/FixerRegister";
+import FixerDashboard from "@/pages/FixerDashboard";
 import { CITIES, SERVICES, BRANDS } from "@/data/constants";
 
 const CITY_SLUGS = CITIES.map((c) => c.slug);
@@ -89,6 +92,9 @@ function App() {
             <Route path="/warranty-policy" element={<WarrantyPolicy />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
+            <Route path="/fixer/login" element={<FixerLogin />} />
+            <Route path="/fixer/register" element={<FixerRegister />} />
+            <Route path="/fixer/dashboard" element={<FixerDashboard />} />
             <Route path="/:slug" element={<DynamicSlugRouter />} />
           </Routes>
           <BookingForm />

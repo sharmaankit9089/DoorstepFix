@@ -16,6 +16,8 @@ const formSubmissionSchema = new mongoose.Schema({
     enum: ["new", "contacted", "scheduled", "completed", "cancelled"],
     default: "new"
   },
+  assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: 'Fixer', default: null },
+  fixerName: { type: String, default: null },
   created_at: {
     type: Date,
     default: Date.now

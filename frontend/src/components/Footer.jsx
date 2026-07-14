@@ -84,6 +84,7 @@ export const Footer = () => {
               <li><Link to="/#testimonials" className="text-white/80 hover:text-brand-orange hover-line">Customer Stories</Link></li>
               <li><Link to="/#faq" className="text-white/80 hover:text-brand-orange hover-line">FAQs</Link></li>
               <li><Link to="/admin/login" data-testid="footer-admin-link" className="text-white/60 hover:text-brand-orange hover-line">Admin</Link></li>
+              <li><Link to="/fixer/login" className="text-white/60 hover:text-brand-orange hover-line">Login as Fixer</Link></li>
             </ul>
           </div>
         </div>
