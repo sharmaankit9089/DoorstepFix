@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/robots"
+    },
+    {
+      "source": "/api/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/api/robots.txt",
+      "destination": "/api/robots"
+    },
+    {
+      "source": "/((?!api/|static/|favicon|.*\\..*).*)",
+      "destination": "/api/ssr"
+    }
+  ]
+}

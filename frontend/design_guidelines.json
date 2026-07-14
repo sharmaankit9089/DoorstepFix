@@ -1,0 +1,180 @@
+{
+  "project_name": "Doorstepscreens",
+  "theme": {
+    "mode": "dark",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) + Archetype 2 (Performance Pro) Hybrid",
+    "description": "A high-contrast, confidence-inspiring dark mode theme tailored for high-ticket service conversions. It mimics the bold, professional 'tech-rescue' feel of Asurion with heavy deep blacks and electric/safety orange accents."
+  },
+  "typography": {
+    "rules": "DO NOT USE Inter, Roboto, or Space Grotesk. Typography must be bold, confident, and highly legible.",
+    "headings": {
+      "font_family": "Cabinet Grotesk",
+      "weight": "800",
+      "letter_spacing": "tracking-tight",
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-extrabold",
+      "h3": "text-xl sm:text-2xl font-bold"
+    },
+    "body": {
+      "font_family": "IBM Plex Sans",
+      "weight": "400",
+      "base": "text-base text-gray-300",
+      "small": "text-sm text-gray-400"
+    },
+    "accents": {
+      "overlines": "uppercase text-xs font-bold tracking-[0.2em] text-[#FF5A00]"
+    }
+  },
+  "colors": {
+    "background": {
+      "default": "#0A0A0B",
+      "paper": "#141415",
+      "admin_dashboard": "#0A0A0B"
+    },
+    "primary": {
+      "default": "#FF5A00",
+      "hover": "#FF7A33",
+      "active": "#E04F00",
+      "foreground": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "disabled": "#52525B"
+    },
+    "border": {
+      "default": "#27272A",
+      "focus": "#FF5A00"
+    },
+    "status": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing, Mobile-First. Elements must feel like structural blocks rather than floating text.",
+    "container_padding": "px-4 md:px-8 lg:px-12",
+    "section_spacing": "py-20 md:py-32",
+    "grid_system": "Bento-style grids for features and trust badges. Gap-6 to Gap-8.",
+    "border_radius": "rounded-none or max rounded-sm (2px to 4px max) for a sharp, technical aesthetic."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FF5A00] text-white font-bold rounded-sm px-8 py-4 hover:bg-[#FF7A33] transition-colors",
+      "secondary": "bg-transparent border border-[#27272A] text-white hover:border-[#FF5A00] hover:text-[#FF5A00] transition-colors rounded-sm",
+      "data_testid_rule": "MUST include data-testid (e.g., data-testid='hero-cta-button')"
+    },
+    "forms": {
+      "usage": "Use customized Shadcn components.",
+      "inputs": "bg-[#141415] border-[#27272A] text-white rounded-sm focus:border-[#FF5A00] focus:ring-1 focus:ring-[#FF5A00]",
+      "select": "bg-[#141415] border-[#27272A] text-white rounded-sm focus:border-[#FF5A00]",
+      "data_testid_rule": "MUST include data-testid for all form elements (inputs, dropdowns, submit buttons)"
+    },
+    "cards": {
+      "style": "bg-[#141415] border border-[#27272A] rounded-sm p-6 hover:border-[#52525B] transition-colors. NO heavy drop shadows, use 1px inner borders for definition.",
+      "pricing_card": "Includes 'Starting ₹1,999' prominent badge in orange."
+    },
+    "navigation": {
+      "header": "Sticky z-50, backdrop-blur-xl bg-[#0A0A0B]/80, border-b border-[#27272A]",
+      "footer": "Dark gray background. MUST NOT contain 'repair by cities' links. Include simple legal, main links, and contact."
+    },
+    "floating_cta": {
+      "style": "Fixed bottom-right z-50, glowing green for WhatsApp or Orange for Call. Rounded-full."
+    }
+  },
+  "pages": {
+    "marketing_landing": {
+      "sections": [
+        {
+          "name": "Hero",
+          "description": "Left aligned text, massive H1, 'Book Repair Now' primary CTA. Floating city/brand selection dropdowns inline or just below. Image on right or as dark overlay background."
+        },
+        {
+          "name": "Brand Grid",
+          "description": "Bento grid of logos: Apple, Samsung, OnePlus, Xiaomi, Google Pixel, Nothing, Realme, Motorola. High contrast black/white logos on #141415 blocks."
+        },
+        {
+          "name": "Popular Models & Pricing",
+          "description": "Grid of top repaired phones with indicative prices 'Starting ₹1,999' style."
+        },
+        {
+          "name": "Services",
+          "description": "Screen, Battery, Charging Port, Speaker Replacement. Sharp cards with macro repair images."
+        },
+        {
+          "name": "How it Works",
+          "description": "4-step visual flow: Book → Visit → Repair → 365 Days Warranty."
+        },
+        {
+          "name": "Trust Badges",
+          "description": "Large visual section highlighting 365 Days Warranty, Genuine Parts, Doorstep Service, Same-Day Repair."
+        },
+        {
+          "name": "Multi-Step Booking Form",
+          "description": "Prominent section (or modal triggered by CTA) - Brand → Model → Issue → Contact Info."
+        },
+        {
+          "name": "Cities Served",
+          "description": "Clean block listing: Delhi, Noida, Gurgaon, Ghaziabad, Faridabad, Hyderabad, Bangalore, Pune, Mumbai. NOT in footer."
+        },
+        {
+          "name": "Testimonials",
+          "description": "High contrast quote blocks."
+        },
+        {
+          "name": "FAQ",
+          "description": "SEO optimized accordion (Shadcn Accordion). Questions about doorstep repair, warranty, original parts."
+        }
+      ]
+    },
+    "admin_dashboard": {
+      "layout": "Sidebar navigation (dark), Main content area (dark).",
+      "features": "Bookings table (Shadcn DataTable), status toggles, user info. Sharp technical grid."
+    }
+  },
+  "media": {
+    "image_urls": {
+      "hero_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/cc794ad0-468e-4f2c-8813-443773bb4dca/images/c9cc5a5892d53f347eb38398eeb9d3804395f9207042be7fa99373a928886edd.png",
+        "description": "Cinematic cracked glowing smartphone screen (Use for Hero right side or dark overlay background)"
+      },
+      "warranty_trust_bg": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/cc794ad0-468e-4f2c-8813-443773bb4dca/images/1fd8f4dbc5c7a5d148b02db2bee588189cbe8e5ef519f419bdcefa15d3bcb8b4.png",
+        "description": "Abstract dark tech background for the Trust / 365 Days Warranty section."
+      },
+      "technician_process": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/cc794ad0-468e-4f2c-8813-443773bb4dca/images/16196ccc81339a7923cc4a7238503cdd63f2f9a07fd5b97e22e2bc7ddfdfc023.png",
+        "description": "Professional technician repairing phone (Use for 'How it Works' or 'About the Service')."
+      },
+      "service_macro_1": {
+        "url": "https://images.unsplash.com/photo-1746005718007-2cc042848478?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwyfHxzbWFydHBob25lJTIwcmVwYWlyJTIwbWFjcm98ZW58MHx8fHwxNzc2NzkyODM3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Macro shot of smartphone repair (Use for generic service cards)."
+      },
+      "service_macro_2": {
+        "url": "https://images.unsplash.com/photo-1731391777974-18f9adb69490?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwyfHxicm9rZW4lMjBzbWFydHBob25lJTIwc2NyZWVufGVufDB8fHx8MTc3Njc5MjgzN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Broken smartphone screen (Use for Screen Replacement service card)."
+      },
+      "doorstep_delivery": {
+        "url": "https://images.unsplash.com/photo-1598769398698-bab7f1b4cadd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwyfHxkZWxpdmVyeSUyMGRyaXZlciUyMGhlbG1ldHxlbnwwfHx8fDE3NzY3OTI4Mzd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Rider helmet visual (Use for Doorstep Service trust badge/section)."
+      }
+    },
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "style": "Duotone weight for high-end feel."
+    }
+  },
+  "testing": {
+    "rules": "All interactive elements MUST include data-testid. Format: kebab-case, role-based. e.g., data-testid='book-now-cta', data-testid='brand-select-apple', data-testid='submit-repair-form'."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette: Deep black background (#0A0A0B) with bright Electric Orange (#FF5A00) CTAs.",
+    "Do NOT use Inter or Roboto. Use Cabinet Grotesk for headings and IBM Plex Sans for body.",
+    "Ensure '365 Days Warranty' is visually prominent with a badge or dedicated section.",
+    "DO NOT put the cities served in the footer links. Create a distinct visual block for 'Cities Served'.",
+    "Replace standard simple forms with a step-by-step wizard style booking flow.",
+    "Ensure the Admin Dashboard matches the dark aesthetic but focuses heavily on data table legibility.",
+    "Apply data-testid to every button, form input, and dropdown."
+  ]
+}
