@@ -6,11 +6,10 @@ import { Badge } from "../components/ui/badge";
 import { Loader2, LogOut, Phone, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
-const STATUSES = ["new", "contacted", "scheduled", "completed", "cancelled"];
+const STATUSES = ["new", "scheduled", "completed", "cancelled"];
 
 const STATUS_COLORS = {
   new: "bg-brand-orange text-white",
-  contacted: "bg-blue-600 text-white",
   scheduled: "bg-yellow-600 text-white",
   completed: "bg-emerald-600 text-white",
   cancelled: "bg-zinc-700 text-white",
@@ -145,7 +144,7 @@ export default function AdminDashboard() {
           {[
             { label: "Total", value: stats?.total ?? "–" },
             { label: "New", value: stats?.new ?? "–", accent: true },
-            { label: "Contacted", value: stats?.contacted ?? "–" },
+            { label: "Scheduled", value: stats?.scheduled ?? "–" },
             { label: "Completed", value: stats?.completed ?? "–" },
           ].map((s) => (
             <div key={s.label} className="border-r border-b border-brand-border bg-brand-paper p-6">

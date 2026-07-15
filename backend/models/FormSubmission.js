@@ -11,9 +11,10 @@ const formSubmissionSchema = new mongoose.Schema({
   address: String,
   notes: String,
   cta_variant: String,
+  price: { type: Number, default: 0 },
   status: {
     type: String,
-    enum: ["new", "contacted", "scheduled", "completed", "cancelled"],
+    enum: ["new", "scheduled", "completed", "cancelled"],
     default: "new"
   },
   assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: 'Fixer', default: null },

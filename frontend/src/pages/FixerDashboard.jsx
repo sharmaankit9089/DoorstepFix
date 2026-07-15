@@ -73,6 +73,9 @@ export default function FixerDashboard() {
 
   const myJobs = jobs.filter(j => j.status === 'scheduled');
   const newJobs = jobs.filter(j => j.status === 'new');
+  const completedJobs = jobs.filter(j => j.status === 'completed');
+  
+  const totalEarnings = completedJobs.reduce((sum, job) => sum + (job.price || 0), 0);
 
   return (
     <div className="min-h-screen bg-brand-black text-white">
@@ -104,6 +107,19 @@ export default function FixerDashboard() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 md:px-8 py-10">
+        {/* Earnings Card */}
+        <div className="mb-10 p-6 border border-brand-border bg-brand-paper flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-brand-muted mb-1">Total Earnings</h2>
+            <div className="font-display font-black text-4xl text-emerald-500">
+              ₹{totalEarnings.toLocaleString('en-IN')}
+            </div>
+          </div>
+          <Badge className="bg-emerald-600/20 text-emerald-500 rounded-none border-none py-2 px-4 text-xs font-bold">
+            {completedJobs.length} Jobs Completed
+          </Badge>
+        </div>
+
         {/* My Jobs Section */}
         <h2 className="font-display font-black text-2xl md:text-3xl mb-6">My Active Jobs</h2>
         {loading ? (
@@ -120,6 +136,7 @@ export default function FixerDashboard() {
                   <div>
                     <div className="font-bold text-lg">{job.brand} {job.model}</div>
                     <div className="text-brand-orange text-sm font-bold">{job.issue}</div>
+                    <div className="text-emerald-500 font-black text-xl mt-2">₹{(job.price || 999).toLocaleString('en-IN')}</div>
                   </div>
                   <Badge className="bg-yellow-600/20 text-yellow-500 rounded-none border border-yellow-600/30">Scheduled</Badge>
                 </div>
@@ -154,7 +171,8 @@ export default function FixerDashboard() {
                     <MapPin size={12} className="text-brand-orange" /> {job.city}
                   </div>
                   <div className="font-bold text-lg leading-tight mb-1">{job.brand} {job.model}</div>
-                  <div className="text-brand-orange text-sm mb-4">{job.issue}</div>
+                  <div className="text-brand-orange text-sm mb-2">{job.issue}</div>
+                  <div className="text-emerald-500 font-black text-xl mb-4">₹{(job.price || 999).toLocaleString('en-IN')}</div>
                   <div className="text-xs text-brand-muted mb-6">Requested on {new Date(job.created_at).toLocaleDateString()}</div>
                 </div>
                 <Button onClick={() => acceptJob(job.id)} className="w-full bg-brand-orange hover:bg-brand-orangeHover text-white rounded-none">
@@ -162,6 +180,30 @@ export default function FixerDashboard() {
                 </Button>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* Completed Jobs Section */}
+        {completedJobs.length > 0 && (
+          <div className="mt-16 pt-12 border-t border-brand-border">
+            <h2 className="font-display font-black text-2xl md:text-3xl mb-6 text-emerald-500">Completed Jobs</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {completedJobs.map(job => (
+                <div key={job.id} className="border border-brand-border bg-brand-paper p-6 opacity-75 grayscale hover:grayscale-0 transition">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <div className="font-bold text-lg">{job.brand} {job.model}</div>
+                      <div className="text-brand-orange text-sm font-bold">{job.issue}</div>
+                      <div className="text-emerald-500 font-black text-xl mt-2">₹{(job.price || 999).toLocaleString('en-IN')}</div>
+                    </div>
+                    <Badge className="bg-emerald-600/20 text-emerald-500 rounded-none border border-emerald-600/30">Completed</Badge>
+                  </div>
+                  <div className="text-xs text-brand-muted">
+                    Completed for {job.name}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </main>

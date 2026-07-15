@@ -174,9 +174,9 @@ router.get('/admin/stats', verifyToken, async (req, res) => {
   try {
     const total = await FormSubmission.countDocuments();
     const newCount = await FormSubmission.countDocuments({ status: 'new' });
-    const contacted = await FormSubmission.countDocuments({ status: 'contacted' });
+    const scheduled = await FormSubmission.countDocuments({ status: 'scheduled' });
     const completed = await FormSubmission.countDocuments({ status: 'completed' });
-    res.json({ total, new: newCount, contacted, completed });
+    res.json({ total, new: newCount, scheduled, completed });
   } catch (error) {
     console.error('Stats error:', error);
     res.status(500).json({ error: 'Failed to fetch stats' });

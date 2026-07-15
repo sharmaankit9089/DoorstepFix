@@ -77,12 +77,17 @@ export const BookingForm = () => {
     setSubmitting(true);
 
     try {
+      // Calculate price
+      const serviceObj = SERVICES.find(s => s.title === form.issue);
+      const calculatedPrice = serviceObj ? serviceObj.from : 999;
+      const payload = { ...form, price: calculatedPrice };
+
       // Save booking in backend
-      await apiClient.post("/submissions", form);
+      await apiClient.post("/submissions", payload);
       
       // Mock success data from local form for display
       const mockSuccess = {
-        ...form,
+        ...payload,
         id: Math.random().toString(36).substr(2, 9),
       };
       setSuccess(mockSuccess);
